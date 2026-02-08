@@ -1,6 +1,7 @@
 package com.example.transportapi;
 
 public class Transport {
+
     protected int capacity;
 
     public Transport(int capacity) {

@@ -23,10 +23,6 @@ public class Bus extends Transport {
         this.capacity = capacity;
     }
 
-    public void printInfo() {
-        System.out.println("Bus route: " + routeNumber + ", capacity: " + capacity);
-    }
-
     @Override
     public String toString() {
         return "Bus{routeNumber=" + routeNumber + ", capacity=" + capacity + "}";

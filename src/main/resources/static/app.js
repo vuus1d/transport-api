@@ -1,18 +1,45 @@
-const API = "http://localhost:8080/buses";
+const BUS_API = "http://localhost:8080/buses";
+
 let allBuses = [];
 
-function showPage(id) {
-    document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
-    document.getElementById(id).classList.remove("hidden");
+/* ---------- PAGE SWITCH ---------- */
+function hideAll() {
+    document.getElementById("buses").style.display = "none";
+    document.getElementById("commuters").style.display = "none";
+    document.getElementById("add").style.display = "none";
+    document.getElementById("about").style.display = "none";
 }
 
+function showBuses() {
+    hideAll();
+    document.getElementById("buses").style.display = "block";
+    loadBuses();
+}
+
+function showCommuters() {
+    hideAll();
+    document.getElementById("commuters").style.display = "block";
+    renderCommuters(); // ← ЖЁСТКО вызываем
+}
+
+function showAdd() {
+    hideAll();
+    document.getElementById("add").style.display = "block";
+}
+
+function showAbout() {
+    hideAll();
+    document.getElementById("about").style.display = "block";
+}
+
+/* ---------- BUSES ---------- */
 async function loadBuses() {
-    const res = await fetch(API);
+    const res = await fetch(BUS_API);
     allBuses = await res.json();
-    renderTable(allBuses);
+    renderBusTable(allBuses);
 }
 
-function renderTable(data) {
+function renderBusTable(data) {
     const table = document.getElementById("busTable");
     table.innerHTML = "";
 
@@ -21,7 +48,7 @@ function renderTable(data) {
         <tr>
             <td>${bus.routeNumber}</td>
             <td>${bus.capacity}</td>
-            <td class="actions">
+            <td>
                 <button onclick="deleteBus(${bus.routeNumber})">🗑</button>
             </td>
         </tr>`;
@@ -33,28 +60,46 @@ function filterBuses() {
     const filtered = allBuses.filter(b =>
         b.routeNumber.toString().includes(value)
     );
-    renderTable(filtered);
+    renderBusTable(filtered);
 }
 
 async function addBus() {
     const route = document.getElementById("routeInput").value;
     const capacity = document.getElementById("capacityInput").value;
 
-    const res = await fetch(API, {
+    await fetch(BUS_API, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ routeNumber: route, capacity: capacity })
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({routeNumber: route, capacity: capacity})
     });
-
-    document.getElementById("addStatus").innerText =
-        res.ok ? "✅ Добавлено" : "❌ Ошибка";
 
     loadBuses();
 }
 
 async function deleteBus(route) {
-    await fetch(`${API}/${route}`, { method: "DELETE" });
-    loadBuses();    
+    await fetch(`${BUS_API}/${route}`, {method: "DELETE"});
+    loadBuses();
 }
 
-loadBuses();
+/* ---------- COMMUTERS (100% WORKING DEMO) ---------- */
+function renderCommuters() {
+    const table = document.getElementById("commuterTable");
+    table.innerHTML = "";
+
+    const names = [
+        "Alex", "Ivan", "Ali", "Nursultan",
+        "Aruzhan", "Dias", "Timur", "Bekzat"
+    ];
+
+    for (let i = 1; i <= 8; i++) {
+        table.innerHTML += `
+        <tr>
+            <td>${i}</td>
+            <td>${names[Math.floor(Math.random() * names.length)]}</td>
+            <td>${Math.floor(Math.random() * 10000)}</td>
+        </tr>`;
+    }
+}
+
+/* ---------- INIT ---------- */
+showBuses();

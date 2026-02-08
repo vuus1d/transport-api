@@ -11,6 +11,7 @@
     <h1>🚌 Transport Management</h1>
     <nav>
         <button onclick="showPage('buses')">Автобусы</button>
+        <button onclick="showPage('commuters')">Пассажиры</button>
         <button onclick="showPage('add')">Добавить</button>
         <button onclick="showPage('about')">О проекте</button>
     </nav>
@@ -41,6 +42,22 @@
         </table>
     </section>
 
+    <!-- COMMUTERS -->
+    <section id="commuters" class="page hidden">
+        <h2>👤 Пассажиры (demo)</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Баланс</th>
+            </tr>
+            </thead>
+            <tbody id="commuterTable"></tbody>
+        </table>
+    </section>
+
     <!-- ADD BUS -->
     <section id="add" class="page hidden">
         <h2>➕ Добавить автобус</h2>
@@ -63,6 +80,7 @@
             <li>GET /buses</li>
             <li>POST /buses</li>
             <li>DELETE /buses/{route}</li>
+            <li>Пассажиры — demo mock data</li>
         </ul>
     </section>
 
