@@ -1,4 +1,5 @@
-const BUS_API = "http://localhost:8080/buses";
+const BUS_API = "/buses";
+const COMMUTER_API = "/commuters";
 
 let allBuses = [];
 
@@ -19,7 +20,7 @@ function showBuses() {
 function showCommuters() {
     hideAll();
     document.getElementById("commuters").style.display = "block";
-    renderCommuters(); // ← ЖЁСТКО вызываем
+    loadCommuters();
 }
 
 function showAdd() {
@@ -81,24 +82,23 @@ async function deleteBus(route) {
     loadBuses();
 }
 
-/* ---------- COMMUTERS (100% WORKING DEMO) ---------- */
-function renderCommuters() {
+/* ---------- COMMUTERS ---------- */
+async function loadCommuters() {
+    const res = await fetch(COMMUTER_API);
+    const commuters = await res.json();
+    renderCommuterTable(commuters);
+}
+
+function renderCommuterTable(data) {
     const table = document.getElementById("commuterTable");
     table.innerHTML = "";
 
-    const names = [
-        "Alex", "Ivan", "Ali", "Nursultan",
-        "Aruzhan", "Dias", "Timur", "Bekzat"
-    ];
-
-    for (let i = 1; i <= 8; i++) {
-        table.innerHTML += `
-        <tr>
-            <td>${i}</td>
-            <td>${names[Math.floor(Math.random() * names.length)]}</td>
-            <td>${Math.floor(Math.random() * 10000)}</td>
-        </tr>`;
-    }
+    data.forEach(commuter => {
+        const row = table.insertRow();
+        row.insertCell().textContent = commuter.id;
+        row.insertCell().textContent = commuter.name;
+        row.insertCell().textContent = commuter.ticketBalance;
+    });
 }
 
 /* ---------- INIT ---------- */
